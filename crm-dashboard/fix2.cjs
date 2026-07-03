@@ -1,0 +1,1 @@
+const fs = require('fs'); let c = fs.readFileSync('src/App.jsx', 'utf-8'); c = c.replace(/height: isMaximized \? "auto" : 220/g, 'height: isMaximized ? "100%" : 220'); fs.writeFileSync('src/App.jsx', c);

@@ -1,0 +1,134 @@
+Created At: 2026-06-30T05:53:09Z
+Completed At: 2026-06-30T05:53:09Z
+File Path: `file:///c:/Users/acer/OneDrive/Desktop/crm-dashboard/crm-dashboard/src/App.jsx`
+Total Lines: 1156
+Total Bytes: 46836
+Showing lines 290 to 415
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+290:                   const isSelected = selectedItem && nameMatch(d.name, selectedItem);
+291:                   const isDimmed = selectedItem && !isSelected;
+292:                   return (
+293:                     <Cell
+294:                       key={i}
+295:                       fill={d.color}
+296:                       fillOpacity={isDimmed ? 0.25 : 0.85}
+297:                       stroke={isSelected ? "#fff" : "transparent"}
+298:                       strokeWidth={isSelected ? 1.5 : 0}
+299:                       style={{
+300:                         filter: isSelected ? `drop-shadow(0 0 10px ${d.color})` : `drop-shadow(0 0 3px ${d.color})`
+301:                       }}
+302:                     />
+303:                   );
+304:                 })}
+305:               </Bar>
+306:             </BarChart>
+307:           ) : (
+308:             <AreaChart
+309:               data={chartData}
+310:               margin={{ top: 10, right: 20, left: -25, bottom: 0 }}
+311:             >
+312:               <defs>
+313:                 <linearGradient id="glowSource" x1="0" y1="0" x2="0" y2="1">
+314:                   <stop offset="5%" stopColor="#2979ff" stopOpacity={0.4} />
+315:                   <stop offset="95%" stopColor="#2979ff" stopOpacity={0} />
+316:                 </linearGradient>
+317:               </defs>
+318:               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.03)" />
+319:               <XAxis
+320:                 dataKey="name"
+321:                 tick={{ fill: "#94a3b8", fontSize: 9 }}
+322:                 axisLine={false}
+323:                 tickLine={false}
+324:                 tickFormatter={nameFormatter}
+325:               />
+326:               <YAxis tick={{ fill: "#94a3b8", fontSize: 9 }} axisLine={false} tickLine={false} />
+327:               <Tooltip content={<NeonTooltip />} />
+328:               <Area
+329:                 type="monotone"
+330:                 dataKey="value"
+331:                 stroke="#2979ff"
+332:                 strokeWidth={2}
+333:                 fill="url(#glowSource)"
+334:                 name="Leads"
+335:               />
+336:             </AreaChart>
+337:           )}
+338:         </ResponsiveContainer>
+339:       </div>
+340:     </div>
+341:   );
+342: }
+343: 
+344: // ── Concentric Radial Bar for Counselors ──────────────────────────
+345: function NeonRadialBar({ data, title, selectedItem, onSelectItem }) {
+346:   const chartData = data.slice(0, 8).map((d) => ({
+347:     ...d,
+348:     fill: d.color
+349:   })).reverse();
+350: 
+351:   return (
+352:     <div className="chart-panel">
+353:       <div className="panel-title">{title}</div>
+354:       <div style={{ display: "flex", alignItems: "center", height: 220 }}>
+355:         <div style={{ width: "60%", height: "100%" }}>
+356:           <ResponsiveContainer width="100%" height="100%">
+357:             <RadialBarChart
+358:               cx="50%" cy="50%"
+359:               innerRadius="20%" outerRadius="100%"
+360:               barSize={6}
+361:               data={chartData}
+362:             >
+363:               <RadialBar
+364:                 minAngle={15}
+365:                 background={{ fill: "rgba(255,255,255,0.02)" }}
+366:                 clockWise
+367:                 dataKey="value"
+368:                 cornerRadius={3}
+369:                 onClick={(d) => onSelectItem && onSelectItem(d.name)}
+370:                 style={{ cursor: "pointer" }}
+371:               />
+372:               <Tooltip content={<NeonTooltip />} />
+373:             </RadialBarChart>
+374:           </ResponsiveContainer>
+375:         </div>
+376:         <div className="custom-radial-legend" style={{ width: "40%", display: "flex", flexDirection: "column", gap: "6px", maxHeight: "190px", overflowY: "auto", paddingLeft: "10px" }}>
+377:           {data.slice(0, 6).map((d, i) => {
+378:             const isSelected = selectedItem && d.name.trim() === selectedItem.trim();
+379:             const isDimmed = selectedItem && !isSelected;
+380:             return (
+381:               <div
+382:                 key={i}
+383:                 onClick={() => onSelectItem && onSelectItem(d.name)}
+384:                 style={{
+385:                   display: "flex",
+386:                   alignItems: "center",
+387:                   gap: "6px",
+388:                   cursor: "pointer",
+389:                   opacity: isDimmed ? 0.45 : 1,
+390:                   transition: "all 0.2s",
+391:                   border: isSelected ? `1px solid ${d.color}55` : "1px solid transparent",
+392:                   background: isSelected ? `${d.color}15` : "transparent",
+393:                   borderRadius: "4px",
+394:                   padding: "2px 6px"
+395:                 }}
+396:               >
+397:                 <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: d.color }} />
+398:                 <span style={{ fontSize: "10px", color: isSelected ? "#fff" : "#cbd5e1", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+399:                   {d.name.split(" ")[0]}
+400:                 </span>
+401:                 <span style={{ fontSize: "9px", fontFamily: "Orbitron", fontWeight: 700, color: d.color, marginLeft: "auto" }}>
+402:                   {d.value}
+403:                 </span>
+404:               </div>
+405:             );
+406:           })}
+407:         </div>
+408:       </div>
+409:     </div>
+410:   );
+411: }
+412: 
+413: // ── Hierarchical Sunburst Donut for Segment & Course ──────────────
+414: function SunburstChart({ innerData, outerData, title, selectedSegment, onSelectSegment, selectedCourse, onSelectCourse }) {
+415:   const activeInner = innerData.filter(d => d.value > 0);
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
